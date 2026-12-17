@@ -11,6 +11,9 @@ const Provider = ({ children }: Props) => {
   const [mounted, setMounted] = useState<boolean>(false)
 
   useEffect(() => {
+    // Intentional: children render unthemed until after hydration, so next-themes
+    // cannot swap in the resolved theme mid-hydration and cause a mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
   }, [])
 

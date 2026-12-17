@@ -11,24 +11,32 @@ import { MarkdownContent } from "@/components/MarkdownContent"
 import { notFound } from "next/navigation"
 
 type Params = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }
 
 export async function generateMetadata({ params }: MetaDataProp) {
   const { locale, slug } = await params
-  const post = slug ? getPostBySlug(slug) : undefined
+  const post = slug ? getPostBySlug(slug, locale) : null
   const t = await getTranslations({ locale, namespace: "Blog" })
+  // A missing or wrong-locale post renders the 404 page, so fall back to the
+  // site defaults rather than formatting metadata out of empty values.
+  if (!post) {
+    return getMetadata({}, locale)
+  }
   return getMetadata(
     {
-      title: post?.title,
-      description: post?.description,
+      title: post.title,
+      description: post.description,
       slug: `blog/${slug}`,
+      alternateSlug: post.alternate
+        ? post.alternate.replace(/^\//, "")
+        : null,
       image: {
-        // path: `images/blog/${slug}/${post?.image}`,
+        // path: `images/blog/${slug}/${post.image}`,
         path: `/${locale}/blog/${slug}/opengraph-image`,
         alt: t("og_image_alt", {
-          title: post?.title as string,
-          date: getFormattedDate(post?.date ?? "", post?.locale),
+          title: post.title,
+          date: getFormattedDate(post.date, post.locale),
         }),
       },
     },
@@ -37,9 +45,9 @@ export async function generateMetadata({ params }: MetaDataProp) {
 }
 
 export default async function BlogPost({ params }: Params) {
-  const { slug } = await params
+  const { locale, slug } = await params
   const t = await getTranslations("Blog")
-  const post = getPostBySlug(slug)
+  const post = getPostBySlug(slug, locale)
   if (!post) {
     notFound()
   }

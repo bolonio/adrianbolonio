@@ -12,10 +12,10 @@ export const contentType = "image/png"
 export default async function Image({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ locale: string; slug: string }>
 }) {
-  const { slug } = await params
-  const post = getPostBySlug(slug)
+  const { locale, slug } = await params
+  const post = getPostBySlug(slug, locale)
   if (!post) {
     notFound()
   }

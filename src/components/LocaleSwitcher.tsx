@@ -7,17 +7,27 @@ import { useRouter, usePathname } from "@/navigation"
 import styles from "./LocaleSwitcher.module.css"
 import { getLanguageFlag, getNextLanguage } from "@/lib/langs"
 
+import { usePostAlternates } from "@/components/PostAlternatesProvider"
+
 export default function LocaleSwitcher() {
   const t = useTranslations("Languages")
   const [isPending, startTransition] = useTransition()
   const router = useRouter()
   const locale = useLocale()
   const pathname = usePathname()
+  const postAlternates = usePostAlternates()
   const newLanguage = getNextLanguage(locale)
+
+  // Blog posts are translated under a different slug, so the same path does
+  // not exist in the other locale. `undefined` means this is not a post and
+  // the path is shared across locales; `null` means the post has no
+  // translation, so the reader goes to the other locale's blog index.
+  const alternate = postAlternates[pathname]
+  const target = alternate === undefined ? pathname : (alternate ?? "/blog")
 
   const changeLanguage = () => {
     startTransition(() => {
-      router.push(pathname, { locale: newLanguage.id })
+      router.push(target, { locale: newLanguage.id })
     })
   }
 

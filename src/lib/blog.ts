@@ -25,7 +25,7 @@ export function getPostSlugs() {
   return fs.readdirSync(postsDirectory)
 }
 
-export function getPostBySlug(slug: string): Post | null {
+export function getPostBySlug(slug: string, locale?: string): Post | null {
   const realSlug = slug.replace(/\.md$/, "")
   const fullPath = join(postsDirectory, `${realSlug}.md`)
   let fileContents: string
@@ -39,6 +39,11 @@ export function getPostBySlug(slug: string): Post | null {
   }
   const { data, content } = matter(fileContents)
   if (!data.title || !data.date) {
+    return null
+  }
+  // A post exists only under its own locale. Serving it under the other
+  // locale prefix would duplicate it with the wrong language declared.
+  if (locale && data.locale !== locale) {
     return null
   }
 
@@ -73,4 +78,18 @@ export function getRelatedPosts(slug: string): Post[] {
   const relatedPosts = getPostsByTag(post.tags[0], post.locale, 3)
   // Remove the post itself from the relatedPosts
   return relatedPosts.filter((relatedPost) => relatedPost.slug !== post.slug)
+}
+
+/**
+ * Maps every post path of the given locale to the path of its translation,
+ * or to `null` when no translation exists. Keys and values are locale-agnostic
+ * paths, matching what next-intl's `usePathname` returns.
+ */
+export function getPostAlternates(locale: string): Record<string, string | null> {
+  return Object.fromEntries(
+    getPosts(locale).map((post) => [
+      `/blog/${post.slug}`,
+      post.alternate || null,
+    ])
+  )
 }

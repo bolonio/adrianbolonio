@@ -29,7 +29,9 @@ export async function GET() {
     feed.item({
       title: post.title,
       description: post.description,
-      url: `${siteUrl}/blog/${post.slug}`,
+      // Unprefixed paths are resolved against the reader's own locale, which
+      // would 404 now that a post only exists under its own locale.
+      url: `${siteUrl}/${locale}/blog/${post.slug}`,
       date: post.date,
     })
   })

@@ -5,6 +5,8 @@ import { NextIntlClientProvider } from "next-intl"
 import { getMessages } from "next-intl/server"
 import { SkipToContent } from "@/components/SkipToContent"
 import { Footer } from "@/components/Footer"
+import { PostAlternatesProvider } from "@/components/PostAlternatesProvider"
+import { getPostAlternates } from "@/lib/blog"
 import styles from "./Layout.module.css"
 
 const interLight = Inter_Tight({
@@ -23,6 +25,10 @@ export default async function Layout({
   // side is the easiest way to get started
   const messages = await getMessages()
 
+  // The locale switcher lives in the header, above the page, so it cannot
+  // read the current post. It gets the whole locale's slug mapping instead.
+  const postAlternates = getPostAlternates(locale)
+
   const scriptProps =
     typeof window === 'undefined' ? undefined : ({ type: 'application/json' } as const);
 
@@ -34,14 +40,16 @@ export default async function Layout({
     >
       <body className={styles.body}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ThemeProvider scriptProps={scriptProps}>
-            <SkipToContent />
-            <Header />
-            <main id="content" className={styles.main}>
-              {children}
-            </main>
-            <Footer />
-          </ThemeProvider>
+          <PostAlternatesProvider value={postAlternates}>
+            <ThemeProvider scriptProps={scriptProps}>
+              <SkipToContent />
+              <Header />
+              <main id="content" className={styles.main}>
+                {children}
+              </main>
+              <Footer />
+            </ThemeProvider>
+          </PostAlternatesProvider>
         </NextIntlClientProvider>
       </body>
     </html>

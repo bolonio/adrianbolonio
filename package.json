@@ -25,7 +25,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/rss": "^0.0.32",
-    "eslint": "^9.14.0",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "typescript": "^6.0.3"
   }

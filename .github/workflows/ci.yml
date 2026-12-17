@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Matches Netlify's current default build version (Node 24).
+          # Nothing is pinned in the repo, so keep these in sync by hand.
+          node-version: '24'
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile --ignore-scripts
+
+      # No lint step on purpose: `next lint` was removed in Next 16 and the
+      # legacy .eslintrc.json is not read by ESLint 9. A follow-up PR fixes
+      # the lint setup and adds the step here.
+      - name: Build
+        run: yarn build

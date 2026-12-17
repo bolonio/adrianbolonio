@@ -19,7 +19,7 @@ export const MarkdownContent = ({ content }: MarkdownContentProps) => {
       <ReactMarkdown
         rehypePlugins={[rehypeHighlight]}
         components={{
-          pre: ({ node, children, ...props }) => (
+          pre: ({ node: _node, children, ...props }) => (
             <div
               className={`highlight ${
                 !isThemeDark ? "highlightdark" : "highlightlight"

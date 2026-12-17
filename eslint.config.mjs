@@ -1,8 +1,10 @@
 import { defineConfig, globalIgnores } from 'eslint/config'
 import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTypeScript from 'eslint-config-next/typescript'
 
 const eslintConfig = defineConfig([
   ...nextVitals,
+  ...nextTypeScript,
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
@@ -11,6 +13,14 @@ const eslintConfig = defineConfig([
     'build/**',
     'next-env.d.ts',
   ]),
+  {
+    // `node` is pulled out of the props of a react-markdown component
+    // override purely so it is not spread onto the DOM element. Allow a
+    // leading underscore to mark that kind of deliberately discarded binding.
+    rules: {
+      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+    },
+  },
   {
     // Open Graph images are rendered by Satori (via ImageResponse from next/og)
     // into a static PNG. Satori does not support next/image and there is no LCP

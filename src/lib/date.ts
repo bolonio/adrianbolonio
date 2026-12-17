@@ -30,7 +30,7 @@ export const getFormattedDateYYYY = (date: string): string => {
 }
 
 const getMonthName = (idx: number, locale: string | undefined = "en") => {
-  var objDate = new Date()
+  const objDate = new Date()
   objDate.setDate(1)
   objDate.setMonth(idx)
   return objDate.toLocaleString(locale, { month: "short" })

@@ -147,7 +147,7 @@ export const cv_en: CV = {
         city: "Vienna",
       },
       startDate: "06/01/2020",
-      endDate: "present",
+      endDate: "02/01/2024",
     },
     {
       company: "FHWien der WKW",

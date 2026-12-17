@@ -1,6 +1,7 @@
 import { OGImageTemplate } from "@/components/OGImageTemplate"
 import { getPostBySlug } from "@/lib/blog"
 import { ImageResponse } from "next/og"
+import { notFound } from "next/navigation"
 
 export const size = {
   width: 1200,
@@ -8,9 +9,16 @@ export const size = {
 }
 export const contentType = "image/png"
 
-export default async function Image({ params }: { params: { slug: string } }) {
-  const { slug } = params
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+  const { slug } = await params
   const post = getPostBySlug(slug)
+  if (!post) {
+    notFound()
+  }
 
   async function loadGoogleFont(font: string) {
     const url = `https://fonts.googleapis.com/css2?family=${font}:wght@800`

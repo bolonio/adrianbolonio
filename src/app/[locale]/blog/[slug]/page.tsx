@@ -8,6 +8,7 @@ import styles from "./blogpost.module.css"
 import { BlogContainer } from "@/components/BlogContainer"
 import { Link } from "@/i18n/routing"
 import { MarkdownContent } from "@/components/MarkdownContent"
+import { notFound } from "next/navigation"
 
 type Params = {
   params: Promise<{ slug: string }>
@@ -39,6 +40,9 @@ export default async function BlogPost({ params }: Params) {
   const { slug } = await params
   const t = await getTranslations("Blog")
   const post = getPostBySlug(slug)
+  if (!post) {
+    notFound()
+  }
   const relatedPosts = getRelatedPosts(slug)
   return (
     <>

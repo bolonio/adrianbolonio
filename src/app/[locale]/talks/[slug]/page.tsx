@@ -4,6 +4,7 @@ import { MetaDataProp, getMetadata } from "@/lib/seo"
 import styles from "./talkpage.module.css"
 import { MarkdownContent } from "@/components/MarkdownContent"
 import { getTalkBySlug } from "@/lib/talks"
+import { notFound } from "next/navigation"
 
 type Params = {
   params: Promise<{ slug: string }>
@@ -23,6 +24,9 @@ export async function generateMetadata({ params }: MetaDataProp) {
 export default async function BlogPost({ params }: Params) {
   const { slug } = await params
   const talk = getTalkBySlug(slug)
+  if (!talk) {
+    notFound()
+  }
   return (
     <section className={pageStyles.section}>
       <LayoutWrapper>

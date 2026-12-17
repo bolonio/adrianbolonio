@@ -22,7 +22,7 @@ export const MarkdownContent = ({ content }: MarkdownContentProps) => {
           pre: ({ node: _node, children, ...props }) => (
             <div
               className={`highlight ${
-                !isThemeDark ? "highlightdark" : "highlightlight"
+                isThemeDark ? "highlightdark" : "highlightlight"
               }`}
             >
               <pre {...props}>{children}</pre>

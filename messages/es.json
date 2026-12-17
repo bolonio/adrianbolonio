@@ -67,5 +67,11 @@
   "Error": {
     "title": "Página no encontrada",
     "message": "Ups, parece que esta página no existe. ¿Por qué no le echas un vistazo a mis últimos posts mientras lo arreglo?"
+  },
+  "ErrorBoundary": {
+    "title": "Algo ha salido mal",
+    "message": "Lo siento, esta página no se ha cargado. Volver a intentarlo suele solucionarlo. Si sigue ocurriendo, puedes volver al inicio.",
+    "retry": "Inténtalo de nuevo",
+    "home": "Volver al inicio"
   }
 }

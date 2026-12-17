@@ -35,11 +35,22 @@ export const getUpcomingTalks = () => {
 
 const talksDirectory = join(process.cwd(), "talks")
 
-export function getTalkBySlug(slug: string) {
+export function getTalkBySlug(slug: string): Talk | null {
   const realSlug = slug.replace(/\.md$/, "")
   const fullPath = join(talksDirectory, `${realSlug}.md`)
-  const fileContents = fs.readFileSync(fullPath, "utf8")
+  let fileContents: string
+  try {
+    fileContents = fs.readFileSync(fullPath, "utf8")
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return null
+    }
+    throw error
+  }
   const { data, content } = matter(fileContents)
+  if (!data.title) {
+    return null
+  }
 
   return { ...data, slug: realSlug, content } as Talk
 }

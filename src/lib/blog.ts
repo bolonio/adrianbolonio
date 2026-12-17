@@ -38,6 +38,9 @@ export function getPostBySlug(slug: string): Post | null {
     throw error
   }
   const { data, content } = matter(fileContents)
+  if (!data.title || !data.date) {
+    return null
+  }
 
   return { ...data, slug: realSlug, content } as Post
 }

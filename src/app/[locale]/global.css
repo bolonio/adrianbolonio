@@ -36,6 +36,16 @@ p {
   margin: 1em 0;
 }
 
+ul, ol {
+  margin: 1em 0;
+
+  li {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 300;
+  }
+}
+
 a {
   color: var(--primary);
 

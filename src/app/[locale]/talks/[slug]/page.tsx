@@ -12,10 +12,12 @@ type Params = {
 
 export async function generateMetadata({ params }: MetaDataProp) {
   const { locale, slug } = await params
+  const talk = slug ? getTalkBySlug(slug) : undefined
   return getMetadata(
     {
-      title: "test",
-      slug: `talk/${slug}`,
+      title: talk?.title,
+      description: talk?.subtitle,
+      slug: `talks/${slug}`,
     },
     locale
   )

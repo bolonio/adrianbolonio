@@ -15,22 +15,23 @@ export const MarkdownContent = ({ content }: MarkdownContentProps) => {
   const isThemeDark = useIsThemeDark()
 
   return (
-    <ReactMarkdown
-      className="blogpostcontainer"
-      rehypePlugins={[rehypeHighlight]}
-      components={{
-        pre: ({ node, children, ...props }) => (
-          <div
-            className={`highlight ${
-              !isThemeDark ? "highlightdark" : "highlightlight"
-            }`}
-          >
-            <pre {...props}>{children}</pre>
-          </div>
-        ),
-      }}
-    >
-      {content}
-    </ReactMarkdown>
+    <div className="blogpostcontainer">
+      <ReactMarkdown
+        rehypePlugins={[rehypeHighlight]}
+        components={{
+          pre: ({ node, children, ...props }) => (
+            <div
+              className={`highlight ${
+                !isThemeDark ? "highlightdark" : "highlightlight"
+              }`}
+            >
+              <pre {...props}>{children}</pre>
+            </div>
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
   )
 }

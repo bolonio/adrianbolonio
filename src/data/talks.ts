@@ -28,7 +28,7 @@ export const talks: TalksType[] = [
             city: "Vienna",
             countryCode: "AT",
           },
-          link: "https://viennajs.org/en/",
+          link: "https://viennajs.org/en/meetup/vienna-js-november-2026",
           video: "",
           image: "viennajs2026.avif",
         },
@@ -41,7 +41,7 @@ export const talks: TalksType[] = [
             countryCode: "AT",
           },
           link: "https://halfstackconf.com/vienna",
-          video: "",
+          video: "https://www.youtube.com/watch?v=To5XrR_hqlQ&list=PLP2xIk6wDEKg",
           image: "halfstackconf.jpg",
         },
         {

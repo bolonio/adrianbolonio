@@ -4,9 +4,11 @@ import pageStyles from "@/app/[locale]/pages.module.css"
 import Image from "next/image"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
 import { getTranslations } from "next-intl/server"
+import { resolveLocale } from "@/i18n/routing"
 
 export async function generateMetadata({ params }: MetaDataProp) {
-  const { locale } = await params
+  const { locale: requestedLocale } = await params
+  const locale = resolveLocale(requestedLocale)
   const t = await getTranslations({ locale, namespace: "About" })
   return getMetadata({ title: t("title"), slug: "about" }, locale)
 }

@@ -1,8 +1,2 @@
 [[plugins]]
 package = "@netlify/plugin-nextjs"
-
-[functions]
-included_files = [
-  "!node_modules/playwright-aws-lambda/**/*",
-  "!node_modules/playwright-core/**/*",
-  ]

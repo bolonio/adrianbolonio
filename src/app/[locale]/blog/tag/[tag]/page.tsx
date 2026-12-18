@@ -4,8 +4,9 @@ import Image from "next/image"
 import { getTranslations, getLocale } from "next-intl/server"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
 import { BlogContainer } from "@/components/BlogContainer"
-import { getPostsByTag } from "@/lib/blog"
+import { getPostsByTag, getTagAlternates } from "@/lib/blog"
 import { Link } from "@/i18n/routing"
+import { notFound } from "next/navigation"
 
 type Params = {
   params: Promise<{ tag: string }>
@@ -15,7 +16,16 @@ export async function generateMetadata({ params }: MetaDataProp) {
   const { locale, tag } = await params
   const t = await getTranslations({ locale, namespace: "Blog" })
   return getMetadata(
-    { title: `${t("tag")}: ${tag}`, slug: `blog/tag/${tag}` },
+    {
+      title: `${t("tag")}: ${tag}`,
+      slug: `blog/tag/${tag}`,
+      // Tags are not translated, so the other locale is only a counterpart
+      // when it has posts under this very tag. Anything else would declare
+      // an hreflang to a page that does not exist.
+      alternateSlug: getTagAlternates(locale)[`/blog/tag/${tag}`]
+        ? `blog/tag/${tag}`
+        : null,
+    },
     locale
   )
 }
@@ -25,6 +35,11 @@ export default async function Tag({ params }: Params) {
   const t = await getTranslations("Blog")
   const locale = await getLocale()
   const allPosts = getPostsByTag(tag, locale)
+  // A tag exists only where a post carries it. Without this the route answers
+  // 200 for any string, under either locale.
+  if (allPosts.length === 0) {
+    notFound()
+  }
   return (
     <section className={pageStyles.section}>
       <LayoutWrapper>
@@ -44,11 +59,7 @@ export default async function Tag({ params }: Params) {
             {t("all_posts")}
           </Link>
         </div>
-        {allPosts.length > 0 ? (
-          <BlogContainer posts={allPosts} direction="vertical" />
-        ) : (
-          <p>{t("tag_noposts", { tag })}</p>
-        )}
+        <BlogContainer posts={allPosts} direction="vertical" />
       </LayoutWrapper>
     </section>
   )

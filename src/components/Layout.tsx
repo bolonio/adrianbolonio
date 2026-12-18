@@ -6,7 +6,7 @@ import { getMessages } from "next-intl/server"
 import { SkipToContent } from "@/components/SkipToContent"
 import { Footer } from "@/components/Footer"
 import { PostAlternatesProvider } from "@/components/PostAlternatesProvider"
-import { getPostAlternates } from "@/lib/blog"
+import { getPostAlternates, getTagAlternates } from "@/lib/blog"
 import styles from "./Layout.module.css"
 
 const interLight = Inter_Tight({
@@ -26,8 +26,13 @@ export default async function Layout({
   const messages = await getMessages()
 
   // The locale switcher lives in the header, above the page, so it cannot
-  // read the current post. It gets the whole locale's slug mapping instead.
-  const postAlternates = getPostAlternates(locale)
+  // read the current post or tag. It gets the whole locale's mapping instead.
+  // Posts and tags both have paths that differ or do not exist across
+  // locales; every other path is shared and is deliberately absent here.
+  const pathAlternates = {
+    ...getPostAlternates(locale),
+    ...getTagAlternates(locale),
+  }
 
   const scriptProps =
     typeof window === 'undefined' ? undefined : ({ type: 'application/json' } as const);
@@ -40,7 +45,7 @@ export default async function Layout({
     >
       <body className={styles.body}>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <PostAlternatesProvider value={postAlternates}>
+          <PostAlternatesProvider value={pathAlternates}>
             <ThemeProvider scriptProps={scriptProps}>
               <SkipToContent />
               <Header />

@@ -4,7 +4,6 @@ description: Only 20% to 50% of all accessibility issues can be detected with au
 locale: en
 image: intro.png
 imageAlt: a summary with links of the testing tools to test accessibility during the development
-alternate: /blog/testeando-accesibilidad-web
 date: "2020-04-10"
 tags:
   - Accessibility

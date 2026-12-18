@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: MetaDataProp) {
   const { locale, tag } = await params
   const t = await getTranslations({ locale, namespace: "Blog" })
   return getMetadata(
-    { title: `${t("tag")}: ${tag}`, slug: `tag/${tag}` },
+    { title: `${t("tag")}: ${tag}`, slug: `blog/tag/${tag}` },
     locale
   )
 }

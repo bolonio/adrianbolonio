@@ -4,7 +4,6 @@ description: Sometimes we, as developers, inherit and old codebase, or we join a
 locale: en
 image: intro.png
 imageAlt: a summary with links of the testing tools to test accessibility during the development
-alternate: /blog/testeando-accesibilidad-web
 date: "2020-04-10"
 tags:
   - Accessibility

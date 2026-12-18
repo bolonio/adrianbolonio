@@ -22,6 +22,16 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    // global-error.tsx replaces the root layout when the layout tree itself
+    // has failed. A plain <a> is deliberate there: it forces a full document
+    // load, while next/link would navigate through the same client router
+    // that may be part of the failure.
+    files: ['src/app/global-error.tsx'],
+    rules: {
+      '@next/next/no-html-link-for-pages': 'off',
+    },
+  },
+  {
     // Open Graph images are rendered by Satori (via ImageResponse from next/og)
     // into a static PNG. Satori does not support next/image and there is no LCP
     // to optimise, so a raw <img> is the only form that works here.

@@ -30,7 +30,6 @@
     "related_posts": "Related posts",
     "tag": "Tag",
     "tag_link": "View all posts with the tag {tag}",
-    "tag_noposts": "There are no posts with the tag {tag}",
     "og_image_alt": "A browser with the title of the article ({title}), the date of the article ({date}), and the url of my website (www.adrianbolonio.com)."
   },
   "CV": {
@@ -44,8 +43,6 @@
   },
   "Languages": {
     "change_language": "Change language to {languageName}",
-    "english": "english",
-    "spanish": "spanish",
     "flag_alt": "The flag of {languageFlag}"
   },
   "Navigation": {
@@ -54,8 +51,7 @@
     "blog": "Blog",
     "talks": "Talks",
     "about": "About me",
-    "cv": "CV",
-    "rss": "RSS"
+    "cv": "CV"
   },
   "Contact": {
     "title": "Contact",

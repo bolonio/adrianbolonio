@@ -1,6 +1,7 @@
 import fs from "fs"
 import matter from "gray-matter"
 import { join } from "path"
+import { routing } from "@/i18n/routing"
 
 export type Post = {
   slug: string
@@ -91,5 +92,31 @@ export function getPostAlternates(locale: string): Record<string, string | null>
       `/blog/${post.slug}`,
       post.alternate || null,
     ])
+  )
+}
+
+/** Every distinct tag carried by a post of the given locale. */
+export function getTags(locale: string): string[] {
+  const tags = new Set(getPosts(locale).flatMap((post) => post.tags ?? []))
+  return [...tags].sort((a, b) => a.localeCompare(b))
+}
+
+/**
+ * Maps every tag path of the given locale to its counterpart, the same way
+ * `getPostAlternates` does for posts. Tags are not translated, so only the
+ * identical tag string counts: the value is the same path when the other
+ * locale has posts under that tag, and `null` when it has none.
+ *
+ * Every tag path of the locale is present, so none falls through as
+ * `undefined` - which callers read as "this path is shared across locales".
+ */
+export function getTagAlternates(locale: string): Record<string, string | null> {
+  const otherLocale = routing.locales.find((candidate) => candidate !== locale)
+  const translated = new Set(otherLocale ? getTags(otherLocale) : [])
+  return Object.fromEntries(
+    getTags(locale).map((tag) => {
+      const path = `/blog/tag/${tag}`
+      return [path, translated.has(tag) ? path : null]
+    })
   )
 }

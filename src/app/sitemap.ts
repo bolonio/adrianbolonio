@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-import { Post, getPosts } from "@/lib/blog"
+import { Post, getPosts, getTagAlternates } from "@/lib/blog"
 import { getSiteUrl } from "@/lib/seo"
 import { routing } from "@/i18n/routing"
 
@@ -109,8 +109,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routing.locales.flatMap((locale) => {
     const posts = postsByLocale.get(locale) ?? []
     const tags = tagsByLocale.get(locale) ?? new Map<string, string>()
-    const locale2 = otherLocale(locale)
-    const translatedTags = locale2 ? tagsByLocale.get(locale2) : undefined
+    const tagAlternates = getTagAlternates(locale)
 
     return [
       ...SHARED_PAGES.map((path) => entry(locale, path)),
@@ -126,9 +125,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...[...tags].map(([tag, lastModified]) =>
         entry(locale, `blog/tag/${encodeURIComponent(tag)}`, {
           lastModified,
-          // A tag only exists in a locale that has a post carrying it; the
-          // same URL in the other locale would list nothing.
-          alternatePath: translatedTags?.has(tag)
+          // Same counterpart rule the page itself declares, so the sitemap
+          // and the rendered hreflang cannot disagree.
+          alternatePath: tagAlternates[`/blog/tag/${tag}`]
             ? `blog/tag/${encodeURIComponent(tag)}`
             : null,
         })

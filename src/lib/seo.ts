@@ -8,6 +8,19 @@ function localePath(locale: string, slug: string) {
   return slug ? `/${locale}/${slug}` : `/${locale}`
 }
 
+/**
+ * Absolute origin every emitted URL is built from. Only `next dev` runs with
+ * `NODE_ENV === "development"`; `next build` and the server it produces both
+ * run as production, so a build never emits localhost. Canonical, hreflang,
+ * the sitemap and robots.txt all resolve the host here so they cannot drift
+ * apart.
+ */
+export function getSiteUrl() {
+  return process.env.NODE_ENV === "development"
+    ? "http://localhost:3000"
+    : "https://www.adrianbolonio.com"
+}
+
 export type SeoMetaData = {
   title?: string
   description?: string
@@ -37,10 +50,7 @@ export async function getMetadata(metadata: SeoMetaData, locale: string) {
   const t = await getTranslations({ locale, namespace: "SEO" })
   /* const defaultMetadata =
     locale === "en" ? defaultMetadataEN : defaultMetadataES */
-  const host =
-    process.env.NODE_ENV === "development"
-      ? "http://localhost:3000"
-      : "https://www.adrianbolonio.com"
+  const host = getSiteUrl()
 
   const seoMetaData = {
     title: metadata?.title ? `${metadata.title} | ${t("title")}` : t("title"),

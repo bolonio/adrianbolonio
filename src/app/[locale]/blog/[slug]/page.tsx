@@ -15,17 +15,14 @@ type Params = {
 }
 
 // Posts are markdown files in this repo, so the full set is known at build
-// time. Listing them, and refusing any slug outside the list, turns a request
-// for a post that does not exist into an unmatched route rather than a thrown
-// notFound() - and an unmatched route is the only 404 Next renders into the
-// HTML it sends (see src/app/not-found.tsx).
+// time and every one of them can be rendered once rather than per request.
+// `dynamicParams` stays at its default: a slug that is not in this list is
+// still rendered on demand, and still reaches the notFound() below.
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     getPosts(locale).map((post) => ({ locale, slug: post.slug }))
   )
 }
-
-export const dynamicParams = false
 
 export async function generateMetadata({ params }: MetaDataProp) {
   const { locale, slug } = await params

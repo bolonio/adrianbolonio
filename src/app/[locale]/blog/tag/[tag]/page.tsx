@@ -5,7 +5,7 @@ import { getTranslations, getLocale } from "next-intl/server"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
 import { BlogContainer } from "@/components/BlogContainer"
 import { getPostsByTag, getTagAlternates } from "@/lib/blog"
-import { Link } from "@/i18n/routing"
+import { Link, resolveLocale } from "@/i18n/routing"
 import { notFound } from "next/navigation"
 
 type Params = {
@@ -13,7 +13,8 @@ type Params = {
 }
 
 export async function generateMetadata({ params }: MetaDataProp) {
-  const { locale, tag } = await params
+  const { locale: requestedLocale, tag } = await params
+  const locale = resolveLocale(requestedLocale)
   const t = await getTranslations({ locale, namespace: "Blog" })
   return getMetadata(
     {

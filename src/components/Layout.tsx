@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header"
 import { Inter_Tight } from "next/font/google"
 import { ThemeProvider } from "next-themes"
-import { NextIntlClientProvider } from "next-intl"
+import { NextIntlClientProvider, type Locale } from "next-intl"
 import { getMessages } from "next-intl/server"
 import { SkipToContent } from "@/components/SkipToContent"
 import { Footer } from "@/components/Footer"
@@ -19,7 +19,7 @@ export default async function Layout({
   locale,
 }: {
   children: React.ReactNode
-  locale: string
+  locale: Locale
 }) {
   // Providing all messages to the client
   // side is the easiest way to get started

@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server"
 
-import { hasLocale } from "next-intl"
-import { routing } from "@/i18n/routing"
+import { resolveLocale, routing } from "@/i18n/routing"
 
 /** Every route is locale-prefixed, so a path is only valid with its locale. */
 function localePath(locale: string, slug: string) {
@@ -46,8 +45,9 @@ export type MetaDataProp = {
 }
 
 export async function getMetadata(metadata: SeoMetaData, locale: string) {
+  const currentLocale = resolveLocale(locale)
   // TODO: Translate metadata instead of using two different metadata objects
-  const t = await getTranslations({ locale, namespace: "SEO" })
+  const t = await getTranslations({ locale: currentLocale, namespace: "SEO" })
   /* const defaultMetadata =
     locale === "en" ? defaultMetadataEN : defaultMetadataES */
   const host = getSiteUrl()
@@ -61,9 +61,6 @@ export async function getMetadata(metadata: SeoMetaData, locale: string) {
     date: metadata?.date || new Date().toISOString(),
   }
 
-  const currentLocale = hasLocale(routing.locales, locale)
-    ? locale
-    : routing.defaultLocale
   const otherLocale = routing.locales.find((l) => l !== currentLocale)
   // Undefined means "same path in both locales"; null means "no translation".
   const alternateSlug =

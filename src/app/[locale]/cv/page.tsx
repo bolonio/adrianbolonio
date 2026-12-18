@@ -10,9 +10,11 @@ import { Contacts } from "@/components/cv/Contacts"
 import { Job } from "@/components/cv/Job"
 import { Education } from "@/components/cv/Education"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
+import { resolveLocale } from "@/i18n/routing"
 
 export async function generateMetadata({ params }: MetaDataProp) {
-  const { locale } = await params
+  const { locale: requestedLocale } = await params
+  const locale = resolveLocale(requestedLocale)
   const t = await getTranslations({ locale, namespace: "CV" })
   return getMetadata({ title: t("title"), slug: "cv" }, locale)
 }

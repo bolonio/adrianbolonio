@@ -24,7 +24,8 @@ export const ThemeSwitcher = () => {
         src={isThemeDark ? "/images/theme_light.svg" : "/images/theme_dark.svg"}
         width="30"
         height="30"
-        alt="Adrián Bolonio Logo"
+        alt=""
+        aria-hidden="true"
       />
     </button>
   )

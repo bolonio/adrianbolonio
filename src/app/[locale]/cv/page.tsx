@@ -1,7 +1,8 @@
 import { LayoutWrapper } from "@/components/LayoutWrapper"
-import { useLocale, useTranslations } from "next-intl"
+import { use } from "react"
+import { useTranslations } from "next-intl"
 import pageStyles from "@/app/[locale]/pages.module.css"
-import { getTranslations } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import styles from "./cv.module.css"
 import { EducationItemType, JobItemType } from "@/data/cv/types"
 import { cv_en } from "@/data/cv/cv_en"
@@ -19,12 +20,13 @@ export async function generateMetadata({ params }: MetaDataProp) {
   return getMetadata({ title: t("title"), slug: "cv" }, locale)
 }
 
-export default function CV() {
+export default function CV({ params }: MetaDataProp) {
+  const locale = resolveLocale(use(params).locale)
+  setRequestLocale(locale)
   const t = useTranslations("CV")
   const tContact = useTranslations("Contact")
   const tAbout = useTranslations("About")
 
-  const locale = useLocale()
   const cv = locale === "en" ? cv_en : cv_es
 
   return (

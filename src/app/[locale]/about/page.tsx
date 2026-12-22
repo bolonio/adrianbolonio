@@ -1,9 +1,10 @@
 import { LayoutWrapper } from "@/components/LayoutWrapper"
+import { use } from "react"
 import { useTranslations } from "next-intl"
 import pageStyles from "@/app/[locale]/pages.module.css"
 import Image from "next/image"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
-import { getTranslations } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { resolveLocale } from "@/i18n/routing"
 
 export async function generateMetadata({ params }: MetaDataProp) {
@@ -13,7 +14,9 @@ export async function generateMetadata({ params }: MetaDataProp) {
   return getMetadata({ title: t("title"), slug: "about" }, locale)
 }
 
-export default function About() {
+export default function About({ params }: MetaDataProp) {
+  const { locale } = use(params)
+  setRequestLocale(resolveLocale(locale))
   const t = useTranslations("About")
   const tTalks = useTranslations("Talks")
   return (
@@ -25,6 +28,7 @@ export default function About() {
             fill={true}
             src="/images/intro.jpg"
             alt=""
+            priority
           />
         </div>
         <div className={pageStyles.pagetitlecontainer}>

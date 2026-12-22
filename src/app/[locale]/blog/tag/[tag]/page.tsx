@@ -1,15 +1,24 @@
 import { LayoutWrapper } from "@/components/LayoutWrapper"
 import pageStyles from "@/app/[locale]/pages.module.css"
 import Image from "next/image"
-import { getTranslations, getLocale } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
 import { BlogContainer } from "@/components/BlogContainer"
-import { getPostsByTag, getTagAlternates } from "@/lib/blog"
-import { Link, resolveLocale } from "@/i18n/routing"
+import { getPostsByTag, getTagAlternates, getTags } from "@/lib/blog"
+import { Link, resolveLocale, routing } from "@/i18n/routing"
 import { notFound } from "next/navigation"
 
 type Params = {
-  params: Promise<{ tag: string }>
+  params: Promise<{ locale: string; tag: string }>
+}
+
+// Tags come from the posts in this repo, so the full set is known at build
+// time. `dynamicParams` stays at its default: anything else is rendered on
+// demand and still reaches the notFound() below.
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    getTags(locale).map((tag) => ({ locale, tag }))
+  )
 }
 
 export async function generateMetadata({ params }: MetaDataProp) {
@@ -32,9 +41,10 @@ export async function generateMetadata({ params }: MetaDataProp) {
 }
 
 export default async function Tag({ params }: Params) {
-  const { tag } = await params
+  const { locale: requestedLocale, tag } = await params
+  const locale = resolveLocale(requestedLocale)
+  setRequestLocale(locale)
   const t = await getTranslations("Blog")
-  const locale = await getLocale()
   const allPosts = getPostsByTag(tag, locale)
   // A tag exists only where a post carries it. Without this the route answers
   // 200 for any string, under either locale.

@@ -47,6 +47,7 @@
   },
   "Navigation": {
     "skip_to_content": "Saltar al contenido",
+    "menu": "Menú",
     "home": "Inicio",
     "blog": "Blog",
     "talks": "Charlas",

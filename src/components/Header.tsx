@@ -42,6 +42,8 @@ export const Header = () => {
             <LocaleSwitcher />
             <button
               className={styles.burgermenubutton}
+              aria-label={t("menu")}
+              aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? (

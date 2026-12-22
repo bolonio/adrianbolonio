@@ -184,6 +184,36 @@ You cannot call somebody a liar until you are holding the thing that proves it.
 The important bit for accessibility is that the choice is **hidden, not disabled**. It is not in the list at all until you have the clue.
 A disabled button is still a stop on the way through, something you land on and have to work out, and there is nothing useful to tell you about it, because explaining it would spoil the puzzle. So it simply is not rendered.
 
+Conversations can push the other way too, and change what is in a room. A dialogue choice can set a flag, and an object can ask for one before it shows up at all:
+
+```ts
+// a dialogue choice, in any episode file
+{ text: "Who is Elena?", nextNodeId: "about_elena", setFlags: ["knows_elena"] }
+```
+
+```ts
+// and an object in some room
+{
+  id: "coffee_mug",
+  name: "Coffee mug",
+  examinationText: "Still warm. Half-drunk. Whoever was here hasn't been gone long.",
+  clueId: "warm_mug",
+  requiredFlags: ["knows_elena"],
+}
+```
+
+```tsx
+// src/components/game/ActionList.tsx
+const visibleObjects = room.objects.filter((obj) => {
+  if (!obj.requiredFlags) return true;
+  return obj.requiredFlags.every((f) => state.flags.includes(f));
+});
+```
+
+So the mug is not in the actions list until the conversation that makes it mean something has happened. Same rule as the dialogue choices: it is absent, not disabled, and nothing announces a thing you have no business knowing yet.
+
+Neither shipped case needs this yet, so it is really a hook for whoever writes the next one. It is the kind of thing that rots quietly, though, which is why there is a test that an object can never be hidden behind a flag no dialogue choice anywhere can set. More on those below.
+
 The same idea gates the accusation itself. Each episode decides how much evidence it wants:
 
 ```ts
@@ -479,7 +509,24 @@ The interesting ones are in `tests/a11y/live-regions.test.tsx`, and they test be
 
 That list is basically a transcript of the six bugs. Every one of them is a test now, which is the only reason I am comfortable letting other people write episodes.
 
-There is also an `integrity.test.ts` that checks the two language versions of each episode agree on every room id, object id, character id, ending id and the clue count needed to accuse. The prose can diverge. The ids cannot.
+There is also an `integrity.test.ts`, and it turned into my favourite file in the repo.
+
+Part of it checks that the two language versions of each episode agree on every room id, object id, character id, ending id and the clue count needed to accuse. The prose can diverge. The ids cannot. One assertion even checks the Spanish is not just the English pasted twice.
+
+The rest of it plays the episode. It walks the room graph from the starting room, walks each character's dialogue tree from their entry node, and collects every clue that any object or any dialogue choice can hand you. Then it asks the questions a designer asks at 1am:
+
+- can the player actually reach every room, and every dialogue node
+- is every clue obtainable somewhere
+- is `minCluesForConfrontation` a number you can actually reach
+- does any ending require a clue the player cannot get
+- is any dialogue choice gated behind a clue the player cannot get
+- is every ending reachable, and is at least one of them a win
+- is any object hidden behind a flag that no dialogue choice sets
+- is any piece of prose a screen reader will read out left empty
+
+These are not accessibility tests, and I nearly did not mention them here. But a dead end in a text game is an accessibility problem in the way that matters most: a sighted player stuck in a point and click adventure can scrub the screen for the thing they missed, and a player listening to it cannot. "There is nothing more to find here" and "you cannot get there from here" sound exactly the same.
+
+They are also the thing that makes the invitation at the end of this post honest. A new episode is a data file, and nobody writing one should have to hold the whole graph in their head to know they have not quietly made the case unsolvable. The test suite holds it for them.
 
 I am not going to pretend this was the plan. The order was: build it, play it with a screen reader, fix what hurt, and only then write the tests that stop it coming back.
 

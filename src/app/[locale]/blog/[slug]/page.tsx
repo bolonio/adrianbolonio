@@ -6,7 +6,7 @@ import { getPostBySlug, getPosts, getRelatedPosts } from "@/lib/blog"
 import { getFormattedDate } from "@/lib/date"
 import styles from "./blogpost.module.css"
 import { BlogContainer } from "@/components/BlogContainer"
-import { Link, routing } from "@/i18n/routing"
+import { Link, resolveLocale, routing } from "@/i18n/routing"
 import { MarkdownContent } from "@/components/MarkdownContent"
 import { notFound } from "next/navigation"
 
@@ -25,7 +25,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: MetaDataProp) {
-  const { locale, slug } = await params
+  const { locale: requestedLocale, slug } = await params
+  const locale = resolveLocale(requestedLocale)
   const post = slug ? getPostBySlug(slug, locale) : null
   const t = await getTranslations({ locale, namespace: "Blog" })
   // A missing or wrong-locale post renders the 404 page, so fall back to the

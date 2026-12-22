@@ -2,16 +2,26 @@ import { LayoutWrapper } from "@/components/LayoutWrapper"
 import { getTranslations } from "next-intl/server"
 import pageStyles from "@/app/[locale]/pages.module.css"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
-import { getPostBySlug, getRelatedPosts } from "@/lib/blog"
+import { getPostBySlug, getPosts, getRelatedPosts } from "@/lib/blog"
 import { getFormattedDate } from "@/lib/date"
 import styles from "./blogpost.module.css"
 import { BlogContainer } from "@/components/BlogContainer"
-import { Link, resolveLocale } from "@/i18n/routing"
+import { Link, resolveLocale, routing } from "@/i18n/routing"
 import { MarkdownContent } from "@/components/MarkdownContent"
 import { notFound } from "next/navigation"
 
 type Params = {
   params: Promise<{ locale: string; slug: string }>
+}
+
+// Posts are markdown files in this repo, so the full set is known at build
+// time and every one of them can be rendered once rather than per request.
+// `dynamicParams` stays at its default: a slug that is not in this list is
+// still rendered on demand, and still reaches the notFound() below.
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) =>
+    getPosts(locale).map((post) => ({ locale, slug: post.slug }))
+  )
 }
 
 export async function generateMetadata({ params }: MetaDataProp) {

@@ -1,12 +1,17 @@
 import { LayoutWrapper } from "@/components/LayoutWrapper"
+import { use } from "react"
 import { useTranslations } from "next-intl"
 import pageStyles from "@/app/[locale]/pages.module.css"
 import { talks } from "@/data/talks"
 import { TalksContainer } from "@/components/TalksContainer"
 import Image from "next/image"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
-import { getTranslations } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { resolveLocale } from "@/i18n/routing"
+
+// The upcoming/past split is read off today's date, so the prerendered copy
+// has to be refreshed rather than frozen at build time.
+export const revalidate = 86400
 
 export async function generateMetadata({ params }: MetaDataProp) {
   const { locale: requestedLocale } = await params
@@ -15,7 +20,8 @@ export async function generateMetadata({ params }: MetaDataProp) {
   return getMetadata({ title: t("title"), slug: "talks" }, locale)
 }
 
-export default function Talks() {
+export default function Talks({ params }: MetaDataProp) {
+  setRequestLocale(resolveLocale(use(params).locale))
   const t = useTranslations("Talks")
   return (
     <section className={pageStyles.section}>

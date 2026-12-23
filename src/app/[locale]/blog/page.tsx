@@ -1,8 +1,9 @@
 import { LayoutWrapper } from "@/components/LayoutWrapper"
-import { useLocale, useTranslations } from "next-intl"
+import { use } from "react"
+import { useTranslations } from "next-intl"
 import pageStyles from "@/app/[locale]/pages.module.css"
 import Image from "next/image"
-import { getTranslations } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { MetaDataProp, getMetadata } from "@/lib/seo"
 import { BlogContainer } from "@/components/BlogContainer"
 import { getPosts } from "@/lib/blog"
@@ -15,9 +16,10 @@ export async function generateMetadata({ params }: MetaDataProp) {
   return getMetadata({ title: t("title"), slug: "blog" }, locale)
 }
 
-export default function Blog() {
+export default function Blog({ params }: MetaDataProp) {
+  const locale = resolveLocale(use(params).locale)
+  setRequestLocale(locale)
   const t = useTranslations("Blog")
-  const locale = useLocale()
   const allPosts = getPosts(locale)
   return (
     <section className={pageStyles.section}>

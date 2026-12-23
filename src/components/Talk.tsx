@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { TalkType } from "@/data/talks"
 import styles from "./Talk.module.css"
 import { getFormattedDateMMMYYYY } from "@/lib/date"
@@ -17,16 +18,16 @@ export const Talk = ({ talk }: TalkCardProps) => {
   return (
     <div className={styles.talkcontainer}>
       <div className={styles.talkimagecontainer}>
-        <div
-          role="img"
-          aria-hidden={true}
-          className={styles.talkimage}
-          style={{
-            backgroundImage: `url(/images/talks/${
-              talk.image || "placeholder.jpg"
-            })`,
-          }}
-        ></div>
+        <div className={styles.talkimage}>
+          <Image
+            className={styles.talkimagefile}
+            src={`/images/talks/${talk.image || "placeholder.jpg"}`}
+            alt=""
+            aria-hidden
+            fill
+            sizes="(max-width: 480px) 100vw, 250px"
+          />
+        </div>
       </div>
       <div className={styles.talkdetails}>
         <a href={talk.link} target="_blank" className={styles.talktitle}>

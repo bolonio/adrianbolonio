@@ -23,6 +23,7 @@ export const Talk = ({ talk }: TalkCardProps) => {
             className={styles.talkimagefile}
             src={`/images/talks/${talk.image || "placeholder.jpg"}`}
             alt=""
+            aria-hidden
             fill
             sizes="(max-width: 480px) 100vw, 250px"
           />

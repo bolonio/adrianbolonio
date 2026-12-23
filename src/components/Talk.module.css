@@ -28,17 +28,20 @@
 }
 
 .talkimage {
+  position: relative;
+  overflow: hidden;
   border-radius: 8px;
   width: 250px;
   height: 150px;
-  object-fit: cover;
-  background-size: cover;
 
   @media (max-width: 480px) {
     width: 100%;
     height: 200px;
-    background-position: center;
   }
+}
+
+.talkimagefile {
+  object-fit: cover;
 }
 
 .talktitle {

@@ -1,8 +1,3 @@
-.highlight {
-  position: relative;
-  margin-top: 25px;
-}
-
 pre code.hljs {
   display: block;
   overflow-x: auto;
@@ -24,7 +19,10 @@ code.hljs {
   padding: 3px 5px;
 }
 
-.highlightdark {
+.highlight {
+  position: relative;
+  margin-top: 25px;
+
   /*!
     Theme: a11y-dark
     Author: @ericwbailey
